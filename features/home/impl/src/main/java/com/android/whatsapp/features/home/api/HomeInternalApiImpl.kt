@@ -1,0 +1,13 @@
+package com.android.whatsapp.features.home.api
+
+import com.android.whatsapp.features.home.data.ChatRepositoryImpl
+import com.android.whatsapp.features.home.domain.ChatRepository
+import com.android.whatsapp.features.home.domain.GetHomeChatListUseCase
+
+class HomeInternalApiImpl() : HomeInternalApi {
+    private val chatRepository: ChatRepository by lazy { ChatRepositoryImpl() }
+
+    override fun getHomeChatUseCase(): GetHomeChatListUseCase {
+        return GetHomeChatListUseCase(chatRepository)
+    }
+}
