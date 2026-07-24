@@ -1,4 +1,10 @@
 package com.android.whatsapp.features.home
 
-class HomeApiImpl: HomeApi {
+import androidx.fragment.app.Fragment
+import com.android.whatsapp.features.home.ui.HomeFragment
+
+class HomeApiImpl : HomeApi {
+    override fun getHomeFragment(): Fragment {
+        return HomeFragment.newInstance()
+    }
 }

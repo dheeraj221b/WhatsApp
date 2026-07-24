@@ -1,18 +1,28 @@
-package com.android.whatsapp.features.home.ui
+package com.android.whatsapp.features.home.ui.home
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.android.whatsapp.features.home.impl.databinding.HomeUsersChatItemBinding
-import com.android.whatsapp.features.home.domain.ChatListItem
 
-class HomeUsersChatListAdapter(private var chatList: List<ChatListItem> = emptyList()) :
+interface ItemClickListener {
+    fun onItemClick(userId: String)
+}
+
+class HomeUsersChatListAdapter(private var chatList: List<ChatUiModel> = emptyList()) :
     RecyclerView.Adapter<HomeUsersChatListAdapter.ChatViewHolder>() {
+    private var itemClickListener: ItemClickListener? = null
 
-    class ChatViewHolder(val binding: HomeUsersChatItemBinding) : RecyclerView.ViewHolder(binding.root)
+    fun setItemClickListener(listener: ItemClickListener) {
+        this.itemClickListener = listener
+    }
+
+    class ChatViewHolder(val binding: HomeUsersChatItemBinding) :
+        RecyclerView.ViewHolder(binding.root)
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ChatViewHolder {
-        val binding = HomeUsersChatItemBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+        val binding =
+            HomeUsersChatItemBinding.inflate(LayoutInflater.from(parent.context), parent, false)
         return ChatViewHolder(binding)
     }
 
@@ -21,11 +31,15 @@ class HomeUsersChatListAdapter(private var chatList: List<ChatListItem> = emptyL
         holder.binding.tvName.text = chat.userName
         holder.binding.tvDescription.text = chat.lastMessage
         holder.binding.tvTimestamp.text = chat.timeStamp
+
+        holder.itemView.setOnClickListener {
+            itemClickListener?.onItemClick(chat.userId)
+        }
     }
 
     override fun getItemCount(): Int = chatList.size
 
-    fun updateData(newList: List<ChatListItem>) {
+    fun updateData(newList: List<ChatUiModel>) {
         chatList = newList
         notifyDataSetChanged()
     }

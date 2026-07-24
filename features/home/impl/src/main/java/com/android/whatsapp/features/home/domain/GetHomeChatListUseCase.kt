@@ -2,9 +2,9 @@ package com.android.whatsapp.features.home.domain
 
 import kotlinx.coroutines.flow.Flow
 
-class GetHomeChatListUseCase(val chatRepository: ChatRepository) {
+class GetHomeChatListUseCase(private val chatRepository: ChatRepository) {
 
-    operator fun invoke(): Flow<List<ChatListItem>> {
+    operator fun invoke(): Flow<List<Chat>> {
         return chatRepository.getChatsList()
     }
 }

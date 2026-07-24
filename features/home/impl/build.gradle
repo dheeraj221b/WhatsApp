@@ -21,12 +21,16 @@ android {
 }
 
 dependencies {
-    implementation project(':features:home:api')
+    api project(':features:home:api')
     implementation project(':core:platform')
     implementation project(':core:ui')
 
     implementation libs.androidx.core.ktx
     implementation libs.androidx.appcompat
+    implementation libs.androidx.fragment.ktx
+    implementation libs.androidx.legacy.support.v4
+    implementation libs.androidx.lifecycle.livedata.ktx
+    implementation libs.androidx.lifecycle.viewmodel.ktx
     implementation libs.material
     implementation libs.androidx.constraintlayout
     implementation libs.androidx.navigation.fragment.ktx

@@ -3,5 +3,6 @@
         <attr name="titleText" format="string" />
         <attr name="titleSize" format="dimension" />
         <attr name="titleColor" format="color" />
+        <attr name="showBackButton" format="boolean" />
     </declare-styleable>
 </resources>

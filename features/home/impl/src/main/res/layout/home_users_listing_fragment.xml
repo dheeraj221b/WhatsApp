@@ -4,8 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/white"
-    tools:context=".features.home.ui.HomeUsersChatListingFragment">
+    tools:context=".features.home.ui.home.HomeUsersChatListingFragment">
 
     <com.android.whatsapp.core.ui.AppHeader
         android:id="@+id/chat_header"
