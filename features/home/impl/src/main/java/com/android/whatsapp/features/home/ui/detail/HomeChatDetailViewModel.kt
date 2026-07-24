@@ -15,6 +15,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 
 class HomeChatDetailViewModel : ViewModel() {
 
@@ -22,6 +23,7 @@ class HomeChatDetailViewModel : ViewModel() {
 
     private val getChatDetailUseCase = getApi<HomeInternalApi>().getChatDetailUseCase()
     private val getChatMessagesUseCase = getApi<HomeInternalApi>().getChatMessagesUseCase()
+    private val sendMessageUseCase = getApi<HomeInternalApi>().sendMessageUseCase()
 
     private val currentChatId = selectedChatId
         .filterNotNull()
@@ -45,6 +47,12 @@ class HomeChatDetailViewModel : ViewModel() {
         when (event) {
             is HomeChatDetailEvent.OnFetchChatDetailEvent -> {
                 selectedChatId.value = event.userId
+            }
+            is HomeChatDetailEvent.OnSendMessage -> {
+                viewModelScope.launch {
+                    val userId = selectedChatId.value ?: return@launch
+                    sendMessageUseCase(userId, event.message)
+                }
             }
         }
     }

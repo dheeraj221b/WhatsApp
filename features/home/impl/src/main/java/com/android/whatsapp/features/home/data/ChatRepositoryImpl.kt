@@ -48,4 +48,9 @@ class ChatRepositoryImpl : ChatRepository {
             emit(messages)
         }
     }
+
+    override suspend fun sendMessage(userId: String, messageText: String) {
+        // Mock implementation
+        println("Sending message to $userId: $messageText")
+    }
 }

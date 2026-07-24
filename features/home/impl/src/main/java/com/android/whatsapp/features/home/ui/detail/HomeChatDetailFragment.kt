@@ -35,10 +35,21 @@ class HomeChatDetailFragment : Fragment() {
 
         setupRecyclerView()
         setupHeader()
+        setupInput()
         observeUiState()
 
         val userId = arguments?.getString("userId") ?: return
         viewModel.onEvent(HomeChatDetailEvent.OnFetchChatDetailEvent(userId))
+    }
+
+    private fun setupInput() {
+        binding.btnSend.setOnClickListener {
+            val message = binding.etMessage.text.toString()
+            if (message.isNotBlank()) {
+                viewModel.onEvent(HomeChatDetailEvent.OnSendMessage(message))
+                binding.etMessage.text.clear()
+            }
+        }
     }
 
     private fun setupHeader() {
