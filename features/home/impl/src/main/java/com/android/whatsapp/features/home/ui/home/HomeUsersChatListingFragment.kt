@@ -11,6 +11,9 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updatePadding
 import com.android.whatsapp.features.home.impl.R
 import com.android.whatsapp.features.home.impl.databinding.HomeUsersListingFragmentBinding
 import kotlinx.coroutines.launch
@@ -41,7 +44,18 @@ class HomeUsersChatListingFragment : Fragment(), ItemClickListener {
         viewModel = ViewModelProvider(this)[HomeUsersChatListViewModel::class.java]
 
         setupRecyclerView()
+        setupInsets()
+        binding.root.requestApplyInsets()
         observeUiState()
+    }
+
+    private fun setupInsets() {
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { _, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            binding.chatHeader.updatePadding(top = systemBars.top)
+            binding.chatsRecyclerView.updatePadding(bottom = systemBars.bottom)
+            insets
+        }
     }
 
     private fun setupRecyclerView() {

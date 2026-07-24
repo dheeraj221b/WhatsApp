@@ -50,11 +50,5 @@ class AppHeader @JvmOverloads constructor(
         binding.btnBack.setOnClickListener {
             onBackClickListener?.invoke()
         }
-
-        ViewCompat.setOnApplyWindowInsetsListener(this) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.updatePadding(top = systemBars.top)
-            insets
-        }
     }
 }
