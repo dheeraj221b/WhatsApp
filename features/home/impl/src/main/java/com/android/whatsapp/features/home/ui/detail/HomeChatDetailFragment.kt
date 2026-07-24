@@ -1,0 +1,82 @@
+package com.android.whatsapp.features.home.ui.detail
+
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import androidx.navigation.fragment.findNavController
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.android.whatsapp.features.home.impl.databinding.FragmentHomeChatDetailBinding
+import kotlinx.coroutines.launch
+
+class HomeChatDetailFragment : Fragment() {
+
+    private var _binding: FragmentHomeChatDetailBinding? = null
+    private val binding get() = _binding!!
+
+    private val viewModel: HomeChatDetailViewModel by viewModels()
+    private val adapter by lazy { ChatMessageAdapter() }
+
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        _binding = FragmentHomeChatDetailBinding.inflate(inflater, container, false)
+        return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        setupRecyclerView()
+        setupHeader()
+        observeUiState()
+
+        val userId = arguments?.getString("userId") ?: return
+        viewModel.onEvent(HomeChatDetailEvent.OnFetchChatDetailEvent(userId))
+    }
+
+    private fun setupHeader() {
+        binding.chatHeader.apply {
+            showBackButton = true
+            onBackClickListener = {
+                findNavController().popBackStack()
+            }
+        }
+    }
+
+    private fun setupRecyclerView() {
+        binding.messagesRecyclerView.apply {
+            layoutManager = LinearLayoutManager(context).apply {
+                stackFromEnd = true
+            }
+            adapter = this@HomeChatDetailFragment.adapter
+        }
+    }
+
+    private fun observeUiState() {
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.uiState.collect { state ->
+                    state.chatInfo?.let {
+                        binding.chatHeader.titleString = it.userName
+                    }
+                    adapter.updateMessages(state.messages)
+                    if (state.messages.isNotEmpty()) {
+                        binding.messagesRecyclerView.scrollToPosition(state.messages.size - 1)
+                    }
+                }
+            }
+        }
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
+    }
+}

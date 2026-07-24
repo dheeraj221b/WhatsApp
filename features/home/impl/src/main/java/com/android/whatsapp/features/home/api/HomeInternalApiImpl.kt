@@ -2,6 +2,8 @@ package com.android.whatsapp.features.home.api
 
 import com.android.whatsapp.features.home.data.ChatRepositoryImpl
 import com.android.whatsapp.features.home.domain.ChatRepository
+import com.android.whatsapp.features.home.domain.GetChatDetailUseCase
+import com.android.whatsapp.features.home.domain.GetChatMessagesUseCase
 import com.android.whatsapp.features.home.domain.GetHomeChatListUseCase
 
 class HomeInternalApiImpl() : HomeInternalApi {
@@ -9,5 +11,13 @@ class HomeInternalApiImpl() : HomeInternalApi {
 
     override fun getHomeChatUseCase(): GetHomeChatListUseCase {
         return GetHomeChatListUseCase(chatRepository)
+    }
+
+    override fun getChatDetailUseCase(): GetChatDetailUseCase {
+        return GetChatDetailUseCase(chatRepository)
+    }
+
+    override fun getChatMessagesUseCase(): GetChatMessagesUseCase {
+        return GetChatMessagesUseCase(chatRepository)
     }
 }
